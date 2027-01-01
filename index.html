@@ -7,15 +7,16 @@
 <meta name="description" content="Дружба · Вера · Любовь. Помощь рядом, наставники, поддержка, телефоны доверия.">
 <style>
   :root{
-    --bg:#f7f4ee;
-    --card:#ffffff;
-    --ink:#2b2a27;
-    --muted:#6f6a60;
-    --line:#e6dfd3;
-    --accent:#8a6d3b;
-    --accent-soft:#f1e8d8;
+    --bg:#fdf8ee;
+    --bg-soft:#fffaf2;
+    --card:#fffdf9;
+    --ink:#2e2a24;
+    --muted:#746b5e;
+    --line:#eadfce;
+    --accent:#8b6b3d;
+    --accent-soft:#f6ecdc;
     --radius:18px;
-    --shadow:0 6px 24px rgba(60,45,20,.08);
+    --shadow:0 6px 22px rgba(90,70,35,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -30,7 +31,7 @@
   header.hero{
     text-align:center;
     padding:64px 20px 40px;
-    background:linear-gradient(180deg,#fffdf8 0%,var(--bg) 100%);
+    background:linear-gradient(180deg,#fffaf2 0%,var(--bg) 100%);
     border-bottom:1px solid var(--line);
   }
   .hero .dove{font-size:44px;line-height:1}
@@ -119,16 +120,56 @@
     color:var(--muted);font-size:14px;
   }
   .media-item .cap{padding:12px 14px;font-size:14px;color:var(--muted)}
-  .map-box{
+
+  /* Рабочая карта */
+  .map-wrap{
     background:var(--card);
-    border:1px dashed var(--line);
+    border:1px solid var(--line);
     border-radius:var(--radius);
-    padding:34px 20px;
-    text-align:center;
-    color:var(--muted);
+    box-shadow:var(--shadow);
+    padding:20px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:22px;
+    align-items:center;
   }
-  .map-box strong{color:var(--ink)}
-  /* Новые карточки связи */
+  @media(max-width:720px){
+    .map-wrap{grid-template-columns:1fr}
+  }
+  .map-svg-box{
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:10px;
+  }
+  .map-svg-box svg{width:100%;height:auto;display:block}
+  .map-region{
+    cursor:pointer;
+    transition:filter .2s ease;
+  }
+  .map-region:hover{filter:brightness(.96)}
+  .map-pin{transition:transform .2s ease;transform-origin:center}
+  .map-pin:hover{transform:scale(1.15)}
+  .map-info{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    min-height:180px;
+  }
+  .map-info h3{margin:0 0 6px;font-size:20px}
+  .map-info p{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .map-info .btn-mini{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+  }
+  .map-hint{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+
   .connect-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -151,7 +192,7 @@
   .contact-card:hover{
     transform:translateY(-3px);
     border-color:var(--accent);
-    box-shadow:0 10px 28px rgba(60,45,20,.14);
+    box-shadow:0 10px 28px rgba(90,70,35,.14);
   }
   .contact-card .c-ico{font-size:26px;line-height:1}
   .contact-card b{font-size:17px}
@@ -176,7 +217,6 @@
     color:var(--muted);
     font-size:14px;
   }
-  /* Плавное появление */
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
   .reveal.show{opacity:1;transform:none}
 </style>
@@ -194,7 +234,6 @@
 
 <main>
 
-  <!-- Три опоры -->
   <section id="opory">
     <div class="wrap">
       <h2>Три опоры</h2>
@@ -222,8 +261,7 @@
     </div>
   </section>
 
-  <!-- Слово утешения -->
-  <section id="slovo" style="background:#fffdf8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <section id="slovo" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <h2>Слово утешения</h2>
       <p class="sub">Священное Писание о дружбе, вере и любви.</p>
@@ -234,7 +272,6 @@
     </div>
   </section>
 
-  <!-- Фото и видео -->
   <section id="media">
     <div class="wrap">
       <h2>Фото и видео</h2>
@@ -247,36 +284,60 @@
         <div class="media-item reveal"><div class="thumb">🎬 video-1.mp4</div><div class="cap">короткое видео-история</div></div>
         <div class="media-item reveal"><div class="thumb">🎬 video-2.mp4</div><div class="cap">видео-благодарность</div></div>
       </div>
-      <p class="sub" style="margin-top:18px;font-size:14px">Файлы кладутся в папку <code>media/</code> рядом с этим файлом: <code>photo-1…4.jpg</code>, <code>video-1…2.mp4</code>, <code>poster-1…2.jpg</code>.</p>
     </div>
   </section>
 
-  <!-- Карта помощи -->
-  <section id="map" style="background:#fffdf8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <section id="map" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <h2>Карта помощи</h2>
       <p class="sub">Нажмите на точку — откроется карточка региона и кнопка перехода в бот.</p>
-      <div class="map-box reveal">
-        <p><strong>Карта схематичная</strong> — для навигации по темам и регионам.</p>
-        <p>К Галатам 6:2</p>
+
+      <div class="map-wrap reveal">
+        <div class="map-svg-box">
+          <svg viewBox="0 0 600 380" role="img" aria-label="Схематичная карта помощи">
+            <rect x="0" y="0" width="600" height="380" fill="#f6ecdc"/>
+            <path d="M60 60 L260 40 L300 160 L220 260 L80 240 Z" fill="#fffdf9" stroke="#d9c9ae" stroke-width="2"/>
+            <path d="M280 100 L540 90 L560 250 L400 300 L300 220 Z" fill="#fffdf9" stroke="#d9c9ae" stroke-width="2"/>
+            <path d="M250 280 L430 270 L450 360 L280 365 Z" fill="#fffdf9" stroke="#d9c9ae" stroke-width="2"/>
+
+            <g class="map-region" data-region="crimea" tabindex="0">
+              <circle cx="220" cy="330" r="18" fill="#8b6b3d" class="map-pin"/>
+              <text x="220" y="336" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia, serif">К</text>
+            </g>
+            <g class="map-region" data-region="kuban" tabindex="0">
+              <circle cx="460" cy="210" r="18" fill="#8b6b3d" class="map-pin"/>
+              <text x="460" y="216" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia, serif">К</text>
+            </g>
+            <g class="map-region" data-region="center" tabindex="0">
+              <circle cx="160" cy="130" r="18" fill="#8b6b3d" class="map-pin"/>
+              <text x="160" y="136" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia, serif">Ц</text>
+            </g>
+          </svg>
+          <p class="map-hint">Схема условная. Нажмите на кружок региона.</p>
+        </div>
+
+        <div class="map-info" id="mapInfo">
+          <h3>Выберите регион</h3>
+          <p>Нажмите на точку на карте, чтобы увидеть информацию и перейти в Telegram-бот.</p>
+          <p style="color:var(--accent);font-style:italic;margin-top:18px">К Галатам 6:2 — «Носите бремена друг друга»</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Связь с нами -->
   <section id="connect">
     <div class="wrap">
       <h2>Связь с нами</h2>
       <p class="sub">Напишите в удобный канал — ответим и поддержим.</p>
 
       <div class="connect-grid">
-        <a class="contact-card reveal" id="contactTg" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">
+        <a class="contact-card reveal" id="contactTg" href="https://t.me/Osnova_CharityBot?start=site" target="_blank" rel="noopener">
           <span class="c-ico">✈️</span>
           <b>Telegram-бот</b>
           <small>Вместе и навсегда</small>
         </a>
 
-        <a class="contact-card reveal" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">
+        <a class="contact-card reveal" href="https://t.me/Osnova_CharityBot?start=site" target="_blank" rel="noopener">
           <span class="c-ico">📜</span>
           <b>Основа благотворительности</b>
           <small>Законы · Выплаты · Усыновление</small>
@@ -320,7 +381,7 @@
       </div>
 
       <div style="text-align:center">
-        <a class="btn" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">🤝 Я рядом — связаться</a>
+        <a class="btn" href="https://t.me/Osnova_CharityBot?start=site" target="_blank" rel="noopener">🤝 Я рядом — связаться</a>
       </div>
     </div>
   </section>
@@ -337,10 +398,8 @@
 <script>
   const BOT_USERNAME = 'Osnova_CharityBot';
 
-  // Год в подвале
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Плавное появление карточек
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -349,8 +408,48 @@
       }
     });
   }, { threshold: 0.12 });
-
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const REGIONS = {
+    crimea: {
+      title: 'Крым',
+      text: 'Поддержка семей и детей, наставники, гуманитарная помощь. Телефон доверия: +7 978 000 00 738 (24/7).',
+      link: 'https://t.me/' + BOT_USERNAME + '?start=site'
+    },
+    kuban: {
+      title: 'Кубань',
+      text: 'Помощь семьям, консультации по выплатам и усыновлению. Телефон доверия: 8 800 250 29 55 (24/7).',
+      link: 'https://t.me/' + BOT_USERNAME + '?start=site'
+    },
+    center: {
+      title: 'Центр / федеральная поддержка',
+      text: 'Общая информация, законы, выплаты. Детский телефон доверия: 8 800 2000 122.',
+      link: 'https://t.me/' + BOT_USERNAME + '?start=site'
+    }
+  };
+
+  const infoBox = document.getElementById('mapInfo');
+
+  function showRegion(key){
+    const r = REGIONS[key];
+    if(!r) return;
+    infoBox.innerHTML = `
+      <h3>${r.title}</h3>
+      <p>${r.text}</p>
+      <a class="btn-mini" href="${r.link}" target="_blank" rel="noopener">Перейти в Telegram-бот</a>
+      <p style="color:var(--accent);font-style:italic;margin-top:16px">К Галатам 6:2 — «Носите бремена друг друга»</p>
+    `;
+  }
+
+  document.querySelectorAll('.map-region').forEach(el => {
+    el.addEventListener('click', () => showRegion(el.dataset.region));
+    el.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        showRegion(el.dataset.region);
+      }
+    });
+  });
 </script>
 </body>
 </html>
