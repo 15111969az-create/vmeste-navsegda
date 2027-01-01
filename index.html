@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вместе и навсегда — поможем в беде</title>
+<meta name="description" content="Дружба · Вера · Любовь. Помощь рядом, наставники, поддержка, телефоны доверия.">
+<style>
+  :root{
+    --bg:#f7f4ee;
+    --card:#ffffff;
+    --ink:#2b2a27;
+    --muted:#6f6a60;
+    --line:#e6dfd3;
+    --accent:#8a6d3b;
+    --accent-soft:#f1e8d8;
+    --radius:18px;
+    --shadow:0 6px 24px rgba(60,45,20,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.hero{
+    text-align:center;
+    padding:64px 20px 40px;
+    background:linear-gradient(180deg,#fffdf8 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .dove{font-size:44px;line-height:1}
+  .hero h1{
+    font-size:clamp(30px,5vw,46px);
+    margin:14px 0 8px;
+    letter-spacing:.5px;
+  }
+  .hero .tag{
+    color:var(--accent);
+    font-size:18px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin:0 0 18px;
+  }
+  .hero .verse{
+    max-width:640px;
+    margin:0 auto;
+    color:var(--muted);
+    font-style:italic;
+  }
+  section{padding:56px 0}
+  section h2{
+    font-size:clamp(24px,3.5vw,32px);
+    text-align:center;
+    margin:0 0 8px;
+  }
+  section .sub{
+    text-align:center;
+    color:var(--muted);
+    margin:0 auto 34px;
+    max-width:620px;
+  }
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    box-shadow:var(--shadow);
+  }
+  .card .ico{font-size:30px;display:block;margin-bottom:10px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0 0 10px;color:var(--muted)}
+  .card cite{
+    display:block;
+    font-size:14px;
+    color:var(--accent);
+    font-style:normal;
+  }
+  .verse-box{
+    max-width:720px;
+    margin:0 auto;
+    text-align:center;
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 24px;
+  }
+  .verse-box blockquote{
+    margin:0 0 12px;
+    font-size:clamp(19px,2.4vw,24px);
+    font-style:italic;
+  }
+  .verse-box cite{color:var(--accent);font-style:normal}
+  .media-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+  }
+  .media-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .media-item .thumb{
+    aspect-ratio:4/3;
+    background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:14px;
+  }
+  .media-item .cap{padding:12px 14px;font-size:14px;color:var(--muted)}
+  .map-box{
+    background:var(--card);
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    padding:34px 20px;
+    text-align:center;
+    color:var(--muted);
+  }
+  .map-box strong{color:var(--ink)}
+  /* Новые карточки связи */
+  .connect-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+    margin-top:26px;
+  }
+  .contact-card{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .contact-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--accent);
+    box-shadow:0 10px 28px rgba(60,45,20,.14);
+  }
+  .contact-card .c-ico{font-size:26px;line-height:1}
+  .contact-card b{font-size:17px}
+  .contact-card small{color:var(--muted);font-size:14px}
+  .btn{
+    display:inline-block;
+    margin-top:26px;
+    padding:14px 28px;
+    border-radius:999px;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+    box-shadow:var(--shadow);
+    transition:filter .18s ease;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  footer{
+    border-top:1px solid var(--line);
+    padding:34px 20px 46px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+  }
+  /* Плавное появление */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="dove">🕊️</div>
+    <p class="tag">Дружба · Вера · Любовь</p>
+    <h1>Вместе и навсегда</h1>
+    <p class="verse">«Сия есть заповедь Моя, да любите друг друга, как Я возлюбил вас» — Евангелие от Иоанна 15:12</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Три опоры -->
+  <section id="opory">
+    <div class="wrap">
+      <h2>Три опоры</h2>
+      <p class="sub">То, на чём держится помощь: дружба, вера и любовь.</p>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="ico">🤝</span>
+          <h3>Дружба</h3>
+          <p>Рядом в трудный час, наставник и товарищ, который не оставит.</p>
+          <cite>«Друг любит во всякое время и, как брат, явится во время несчастья» — Притчи 17:17</cite>
+        </article>
+        <article class="card reveal">
+          <span class="ico">🕯️</span>
+          <h3>Вера</h3>
+          <p>Опора в пути, надежда и сила, когда своих сил уже нет.</p>
+          <cite>«Бог нам прибежище и сила, скорый помощник в бедах» — Псалом 45:2</cite>
+        </article>
+        <article class="card reveal">
+          <span class="ico">❤️</span>
+          <h3>Любовь</h3>
+          <p>Бескорыстное служение и забота, в которых рождается семья.</p>
+          <cite>«Нет больше той любви, как если кто положит душу свою за друзей своих» — Иоанна 15:13</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Слово утешения -->
+  <section id="slovo" style="background:#fffdf8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Слово утешения</h2>
+      <p class="sub">Священное Писание о дружбе, вере и любви.</p>
+      <div class="verse-box reveal">
+        <blockquote>«Сия есть заповедь Моя, да любите друг друга, как Я возлюбил вас»</blockquote>
+        <cite>Иоанна 15:12</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Фото и видео -->
+  <section id="media">
+    <div class="wrap">
+      <h2>Фото и видео</h2>
+      <p class="sub">Живые кадры встреч, помощи и дружбы.</p>
+      <div class="media-grid">
+        <div class="media-item reveal"><div class="thumb">📷 photo-1.jpg</div><div class="cap">встреча / помощь</div></div>
+        <div class="media-item reveal"><div class="thumb">📷 photo-2.jpg</div><div class="cap">друзья рядом</div></div>
+        <div class="media-item reveal"><div class="thumb">📷 photo-3.jpg</div><div class="cap">наставники</div></div>
+        <div class="media-item reveal"><div class="thumb">📷 photo-4.jpg</div><div class="cap">события и праздники</div></div>
+        <div class="media-item reveal"><div class="thumb">🎬 video-1.mp4</div><div class="cap">короткое видео-история</div></div>
+        <div class="media-item reveal"><div class="thumb">🎬 video-2.mp4</div><div class="cap">видео-благодарность</div></div>
+      </div>
+      <p class="sub" style="margin-top:18px;font-size:14px">Файлы кладутся в папку <code>media/</code> рядом с этим файлом: <code>photo-1…4.jpg</code>, <code>video-1…2.mp4</code>, <code>poster-1…2.jpg</code>.</p>
+    </div>
+  </section>
+
+  <!-- Карта помощи -->
+  <section id="map" style="background:#fffdf8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Карта помощи</h2>
+      <p class="sub">Нажмите на точку — откроется карточка региона и кнопка перехода в бот.</p>
+      <div class="map-box reveal">
+        <p><strong>Карта схематичная</strong> — для навигации по темам и регионам.</p>
+        <p>К Галатам 6:2</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Связь с нами -->
+  <section id="connect">
+    <div class="wrap">
+      <h2>Связь с нами</h2>
+      <p class="sub">Напишите в удобный канал — ответим и поддержим.</p>
+
+      <div class="connect-grid">
+        <a class="contact-card reveal" id="contactTg" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">
+          <span class="c-ico">✈️</span>
+          <b>Telegram-бот</b>
+          <small>Вместе и навсегда</small>
+        </a>
+
+        <a class="contact-card reveal" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">
+          <span class="c-ico">📜</span>
+          <b>Основа благотворительности</b>
+          <small>Законы · Выплаты · Усыновление</small>
+        </a>
+
+        <a class="contact-card reveal" href="https://vk.ru/club244721854" target="_blank" rel="noopener">
+          <span class="c-ico">🔵</span>
+          <b>ВКонтакте</b>
+          <small>Сообщество «Вместе и навсегда»</small>
+        </a>
+
+        <a class="contact-card reveal" href="https://chat.whatsapp.com/DBilhybd5ni1cibY63UvXI" target="_blank" rel="noopener">
+          <span class="c-ico">💬</span>
+          <b>WhatsApp</b>
+          <small>Сообщество «Вместе и навсегда»</small>
+        </a>
+
+        <a class="contact-card reveal" href="https://ok.ru/group/70000063127715" target="_blank" rel="noopener">
+          <span class="c-ico">🟠</span>
+          <b>Одноклассники</b>
+          <small>Группа «Вместе и навсегда»</small>
+        </a>
+
+        <a class="contact-card reveal" href="tel:+79780000738">
+          <span class="c-ico">📞</span>
+          <b>Телефон доверия (Крым)</b>
+          <small>+7 978 000 00 738 · 24/7</small>
+        </a>
+
+        <a class="contact-card reveal" href="tel:88002502955">
+          <span class="c-ico">📞</span>
+          <b>Телефон доверия (Кубань)</b>
+          <small>8 800 250 29 55 · 24/7</small>
+        </a>
+
+        <a class="contact-card reveal" href="tel:88002000122">
+          <span class="c-ico">📞</span>
+          <b>Детский телефон доверия</b>
+          <small>8 800 2000 122 · 124</small>
+        </a>
+      </div>
+
+      <div style="text-align:center">
+        <a class="btn" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">🤝 Я рядом — связаться</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Вместе и навсегда · Дружба · Вера · Любовь</p>
+    <p style="margin:6px 0 0">© <span id="year"></span></p>
+  </div>
+</footer>
+
+<script>
+  const BOT_USERNAME = 'Osnova_CharityBot';
+
+  // Год в подвале
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Плавное появление карточек
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
