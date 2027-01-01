@@ -8,9 +8,9 @@
 <style>
   :root{
     /* Тёмно-кремовая палитра */
-    --bg:#efe2cc;          /* основной тёмно-кремовый фон */
-    --bg-soft:#f5ebda;     /* блоки чуть светлее */
-    --card:#fbf4e6;        /* карточки */
+    --bg:#efe2cc;
+    --bg-soft:#f5ebda;
+    --card:#fbf4e6;
     --ink:#2b251c;
     --muted:#6c5f4d;
     --line:#d9c7ab;
@@ -36,93 +36,27 @@
     border-bottom:1px solid var(--line);
   }
   .hero .dove{font-size:44px;line-height:1}
-  .hero h1{
-    font-size:clamp(30px,5vw,46px);
-    margin:14px 0 8px;
-    letter-spacing:.5px;
-  }
-  .hero .tag{
-    color:var(--accent);
-    font-size:18px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin:0 0 18px;
-  }
-  .hero .verse{
-    max-width:640px;
-    margin:0 auto;
-    color:var(--muted);
-    font-style:italic;
-  }
+  .hero h1{font-size:clamp(30px,5vw,46px);margin:14px 0 8px;letter-spacing:.5px}
+  .hero .tag{color:var(--accent);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin:0 0 18px}
+  .hero .verse{max-width:640px;margin:0 auto;color:var(--muted);font-style:italic}
   section{padding:56px 0}
-  section h2{
-    font-size:clamp(24px,3.5vw,32px);
-    text-align:center;
-    margin:0 0 8px;
-  }
-  section .sub{
-    text-align:center;
-    color:var(--muted);
-    margin:0 auto 34px;
-    max-width:620px;
-  }
-  .grid-3{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:20px;
-  }
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:26px 22px;
-    box-shadow:var(--shadow);
-  }
+  section h2{font-size:clamp(24px,3.5vw,32px);text-align:center;margin:0 0 8px}
+  section .sub{text-align:center;color:var(--muted);margin:0 auto 34px;max-width:620px}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow)}
   .card .ico{font-size:30px;display:block;margin-bottom:10px}
   .card h3{margin:0 0 8px;font-size:20px}
   .card p{margin:0 0 10px;color:var(--muted)}
-  .card cite{
-    display:block;
-    font-size:14px;
-    color:var(--accent);
-    font-style:normal;
-  }
-  .verse-box{
-    max-width:720px;
-    margin:0 auto;
-    text-align:center;
-    background:var(--accent-soft);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:34px 24px;
-  }
-  .verse-box blockquote{
-    margin:0 0 12px;
-    font-size:clamp(19px,2.4vw,24px);
-    font-style:italic;
-  }
+  .card cite{display:block;font-size:14px;color:var(--accent);font-style:normal}
+  .verse-box{max-width:720px;margin:0 auto;text-align:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);padding:34px 24px}
+  .verse-box blockquote{margin:0 0 12px;font-size:clamp(19px,2.4vw,24px);font-style:italic}
   .verse-box cite{color:var(--accent);font-style:normal}
-  .media-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:16px;
-  }
-  .media-item{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:var(--shadow);
-  }
-  .media-item .thumb{
-    aspect-ratio:4/3;
-    background:var(--accent-soft);
-    display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:14px;
-  }
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .media-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .media-item .thumb{aspect-ratio:4/3;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
   .media-item .cap{padding:12px 14px;font-size:14px;color:var(--muted)}
 
-  /* Карта */
+  /* Карта помощи */
   .map-wrap{
     background:var(--card);
     border:1px solid var(--line);
@@ -134,87 +68,41 @@
     gap:22px;
     align-items:center;
   }
-  @media(max-width:720px){
-    .map-wrap{grid-template-columns:1fr}
-  }
-  .map-svg-box{
-    background:var(--accent-soft);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:10px;
-  }
+  @media(max-width:720px){.map-wrap{grid-template-columns:1fr}}
+  .map-svg-box{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:10px}
   .map-svg-box svg{width:100%;height:auto;display:block}
   .map-region{cursor:pointer;transition:filter .2s ease}
   .map-region:hover{filter:brightness(.96)}
   .map-pin{transition:transform .2s ease;transform-origin:center}
   .map-pin:hover{transform:scale(1.15)}
-  .map-info{
-    background:var(--bg-soft);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:20px;
-    min-height:180px;
-  }
+  .map-info{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:180px}
   .map-info h3{margin:0 0 6px;font-size:20px}
   .map-info p{margin:0 0 14px;color:var(--muted);font-size:15px}
   .map-info .btn-mini{
-    display:inline-block;
-    padding:10px 18px;
-    border-radius:999px;
-    background:var(--accent);
-    color:#fff;
-    text-decoration:none;
-    font-size:14px;
+    display:inline-block;padding:10px 18px;border-radius:999px;
+    background:var(--accent);color:#fff;text-decoration:none;font-size:14px;
   }
   .map-hint{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
 
-  .connect-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:16px;
-    margin-top:26px;
-  }
+  /* Карточки связи */
+  .connect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
   .contact-card{
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    text-decoration:none;
-    color:var(--ink);
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:20px 18px;
-    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px;box-shadow:var(--shadow);
     transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .contact-card:hover{
-    transform:translateY(-3px);
-    border-color:var(--accent);
-    box-shadow:0 10px 28px rgba(80,60,30,.18);
-  }
+  .contact-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 28px rgba(80,60,30,.18)}
   .contact-card .c-ico{font-size:26px;line-height:1}
   .contact-card b{font-size:17px}
   .contact-card small{color:var(--muted);font-size:14px}
   .btn{
-    display:inline-block;
-    margin-top:26px;
-    padding:14px 28px;
-    border-radius:999px;
-    background:var(--accent);
-    color:#fff;
-    text-decoration:none;
-    font-size:16px;
-    box-shadow:var(--shadow);
-    transition:filter .18s ease;
+    display:inline-block;margin-top:26px;padding:14px 28px;border-radius:999px;
+    background:var(--accent);color:#fff;text-decoration:none;font-size:16px;
+    box-shadow:var(--shadow);transition:filter .18s ease;
   }
   .btn:hover{filter:brightness(1.08)}
-  footer{
-    border-top:1px solid var(--line);
-    padding:34px 20px 46px;
-    text-align:center;
-    color:var(--muted);
-    font-size:14px;
-  }
+  footer{border-top:1px solid var(--line);padding:34px 20px 46px;text-align:center;color:var(--muted);font-size:14px}
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
   .reveal.show{opacity:1;transform:none}
 </style>
@@ -282,6 +170,7 @@
         <div class="media-item reveal"><div class="thumb">🎬 video-1.mp4</div><div class="cap">короткое видео-история</div></div>
         <div class="media-item reveal"><div class="thumb">🎬 video-2.mp4</div><div class="cap">видео-благодарность</div></div>
       </div>
+      <p class="sub" style="margin-top:18px;font-size:14px">Файлы кладутся в папку <code>media/</code> рядом с этим файлом: <code>photo-1…4.jpg</code>, <code>video-1…2.mp4</code>, <code>poster-1…2.jpg</code>.</p>
     </div>
   </section>
 
@@ -329,13 +218,13 @@
       <p class="sub">Напишите в удобный канал — ответим и поддержим.</p>
 
       <div class="connect-grid">
-        <a class="contact-card reveal" id="contactTg" href="https://t.me/Osnova_CharityBot?start=site" target="_blank" rel="noopener">
+        <a class="contact-card reveal" id="contactTg" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">
           <span class="c-ico">✈️</span>
           <b>Telegram-бот</b>
           <small>Вместе и навсегда</small>
         </a>
 
-        <a class="contact-card reveal" href="https://t.me/Osnova_CharityBot?start=site" target="_blank" rel="noopener">
+        <a class="contact-card reveal" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">
           <span class="c-ico">📜</span>
           <b>Основа благотворительности</b>
           <small>Законы · Выплаты · Усыновление</small>
@@ -379,7 +268,7 @@
       </div>
 
       <div style="text-align:center">
-        <a class="btn" href="https://t.me/Osnova_CharityBot?start=site" target="_blank" rel="noopener">🤝 Я рядом — связаться</a>
+        <a class="btn" href="https://t.me/Osnova_CharityBot" target="_blank" rel="noopener">🤝 Я рядом — связаться</a>
       </div>
     </div>
   </section>
@@ -395,9 +284,9 @@
 
 <script>
   const BOT_USERNAME = 'Osnova_CharityBot';
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Плавное появление
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -408,21 +297,22 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  // Регионы карты
   const REGIONS = {
     crimea: {
       title: 'Крым',
       text: 'Поддержка семей и детей, наставники, гуманитарная помощь. Телефон доверия: +7 978 000 00 738 (24/7).',
-      link: 'https://t.me/' + BOT_USERNAME + '?start=site'
+      link: 'https://t.me/' + BOT_USERNAME
     },
     kuban: {
       title: 'Кубань',
       text: 'Помощь семьям, консультации по выплатам и усыновлению. Телефон доверия: 8 800 250 29 55 (24/7).',
-      link: 'https://t.me/' + BOT_USERNAME + '?start=site'
+      link: 'https://t.me/' + BOT_USERNAME
     },
     center: {
       title: 'Центр / федеральная поддержка',
       text: 'Общая информация, законы, выплаты. Детский телефон доверия: 8 800 2000 122.',
-      link: 'https://t.me/' + BOT_USERNAME + '?start=site'
+      link: 'https://t.me/' + BOT_USERNAME
     }
   };
 
