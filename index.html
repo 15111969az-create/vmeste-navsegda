@@ -7,16 +7,17 @@
 <meta name="description" content="Дружба · Вера · Любовь. Помощь рядом, наставники, поддержка, телефоны доверия.">
 <style>
   :root{
-    --bg:#fdf8ee;
-    --bg-soft:#fffaf2;
-    --card:#fffdf9;
-    --ink:#2e2a24;
-    --muted:#746b5e;
-    --line:#eadfce;
-    --accent:#8b6b3d;
-    --accent-soft:#f6ecdc;
+    /* Тёмно-кремовая палитра */
+    --bg:#efe2cc;          /* основной тёмно-кремовый фон */
+    --bg-soft:#f5ebda;     /* блоки чуть светлее */
+    --card:#fbf4e6;        /* карточки */
+    --ink:#2b251c;
+    --muted:#6c5f4d;
+    --line:#d9c7ab;
+    --accent:#7d5f33;
+    --accent-soft:#e8d8be;
     --radius:18px;
-    --shadow:0 6px 22px rgba(90,70,35,.08);
+    --shadow:0 6px 22px rgba(80,60,30,.12);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -31,7 +32,7 @@
   header.hero{
     text-align:center;
     padding:64px 20px 40px;
-    background:linear-gradient(180deg,#fffaf2 0%,var(--bg) 100%);
+    background:linear-gradient(180deg,#f5ebda 0%,var(--bg) 100%);
     border-bottom:1px solid var(--line);
   }
   .hero .dove{font-size:44px;line-height:1}
@@ -121,7 +122,7 @@
   }
   .media-item .cap{padding:12px 14px;font-size:14px;color:var(--muted)}
 
-  /* Рабочая карта */
+  /* Карта */
   .map-wrap{
     background:var(--card);
     border:1px solid var(--line);
@@ -143,10 +144,7 @@
     padding:10px;
   }
   .map-svg-box svg{width:100%;height:auto;display:block}
-  .map-region{
-    cursor:pointer;
-    transition:filter .2s ease;
-  }
+  .map-region{cursor:pointer;transition:filter .2s ease}
   .map-region:hover{filter:brightness(.96)}
   .map-pin{transition:transform .2s ease;transform-origin:center}
   .map-pin:hover{transform:scale(1.15)}
@@ -192,7 +190,7 @@
   .contact-card:hover{
     transform:translateY(-3px);
     border-color:var(--accent);
-    box-shadow:0 10px 28px rgba(90,70,35,.14);
+    box-shadow:0 10px 28px rgba(80,60,30,.18);
   }
   .contact-card .c-ico{font-size:26px;line-height:1}
   .contact-card b{font-size:17px}
@@ -295,21 +293,21 @@
       <div class="map-wrap reveal">
         <div class="map-svg-box">
           <svg viewBox="0 0 600 380" role="img" aria-label="Схематичная карта помощи">
-            <rect x="0" y="0" width="600" height="380" fill="#f6ecdc"/>
-            <path d="M60 60 L260 40 L300 160 L220 260 L80 240 Z" fill="#fffdf9" stroke="#d9c9ae" stroke-width="2"/>
-            <path d="M280 100 L540 90 L560 250 L400 300 L300 220 Z" fill="#fffdf9" stroke="#d9c9ae" stroke-width="2"/>
-            <path d="M250 280 L430 270 L450 360 L280 365 Z" fill="#fffdf9" stroke="#d9c9ae" stroke-width="2"/>
+            <rect x="0" y="0" width="600" height="380" fill="#e8d8be"/>
+            <path d="M60 60 L260 40 L300 160 L220 260 L80 240 Z" fill="#fbf4e6" stroke="#c9b594" stroke-width="2"/>
+            <path d="M280 100 L540 90 L560 250 L400 300 L300 220 Z" fill="#fbf4e6" stroke="#c9b594" stroke-width="2"/>
+            <path d="M250 280 L430 270 L450 360 L280 365 Z" fill="#fbf4e6" stroke="#c9b594" stroke-width="2"/>
 
             <g class="map-region" data-region="crimea" tabindex="0">
-              <circle cx="220" cy="330" r="18" fill="#8b6b3d" class="map-pin"/>
+              <circle cx="220" cy="330" r="18" fill="#7d5f33" class="map-pin"/>
               <text x="220" y="336" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia, serif">К</text>
             </g>
             <g class="map-region" data-region="kuban" tabindex="0">
-              <circle cx="460" cy="210" r="18" fill="#8b6b3d" class="map-pin"/>
+              <circle cx="460" cy="210" r="18" fill="#7d5f33" class="map-pin"/>
               <text x="460" y="216" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia, serif">К</text>
             </g>
             <g class="map-region" data-region="center" tabindex="0">
-              <circle cx="160" cy="130" r="18" fill="#8b6b3d" class="map-pin"/>
+              <circle cx="160" cy="130" r="18" fill="#7d5f33" class="map-pin"/>
               <text x="160" y="136" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia, serif">Ц</text>
             </g>
           </svg>
